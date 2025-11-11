@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gcp-log-explorer-mcp"
+version = "0.1.0"
+description = "MCP server for exploring Google Cloud Logs with service account authentication"
+requires-python = ">=3.10"
+dependencies = [
+    "mcp~=1.12.4",
+    "google-cloud-logging>=3.11.0",
+    "google-auth>=2.34.0",
+    "python-dotenv>=1.0.0",
+    "pydantic>=2.4.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "pytest-asyncio>=0.23.0",
+]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
